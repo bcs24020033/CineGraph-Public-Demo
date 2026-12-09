@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b13">
+    <meta name="description" content="CineGraph — discover movies through intelligent, data-driven recommendations.">
+
+    <title>CineGraph | Discover Beyond Movies</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- =========================================
+         FLOATING GLASS NAVIGATION
+    ========================================== -->
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+
+            <a class="brand" href="#home" data-view="home" aria-label="CineGraph home">
+                <span class="brand-icon">✧</span>
+                <span>CineGraph<span class="brand-dot">.</span></span>
+            </a>
+
+            <div class="desktop-nav">
+                <a href="#home" data-view="home" class="active">Home</a>
+                <a href="#explore" data-view="explore">Discover</a>
+                <a href="#for-you" data-view="for-you">For You</a>
+                <a href="#research" data-view="research">Research</a>
+                <a href="#about" data-view="about">About</a>
+            </div>
+
+            <button id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false"
+                aria-controls="mobile-menu">
+                ☰
+            </button>
+
+        </nav>
+
+        <div id="mobile-menu" class="mobile-menu hidden">
+            <a href="#home" data-view="home" class="active">Home</a>
+            <a href="#explore" data-view="explore">Discover / Explore</a>
+            <a href="#for-you" data-view="for-you">For You</a>
+            <a href="#research" data-view="research">Research</a>
+            <a href="#about" data-view="about">About</a>
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- =========================================
+             HOME
+        ========================================== -->
+        <section id="home" class="view active">
+
+            <section class="hero">
+
+                <div class="hero-content">
+
+                    <span class="eyebrow">
+                        <span class="status-dot"></span>
+                        MOVIE DISCOVERY · DATA-DRIVEN INSIGHTS
+                    </span>
+
+                    <h1>
+                        Discover beyond
+                        <span class="gradient-text">the ordinary.</span>
+                    </h1>
+
+                    <p>
+                        Every movie has a connection. Explore a universe of films
+                        and discover recommendations through the hidden patterns
+                        of movie-rating behaviour.
+                    </p>
+
+                    <div class="hero-actions">
+
+                        <button class="btn btn-primary" type="button" data-view="for-you">
+                            ✧ Discover For You
+                        </button>
+
+                        <button class="btn" type="button" data-view="explore">
+                            Explore Catalogue →
+                        </button>
+
+                        <button class="btn" type="button" data-view="research">
+                            Interaction Graph
+                        </button>
+
+                    </div>
+
+                    <div class="hero-trust">
+                        <span>MovieLens 610 Users · 9,742 Movies</span>
+                        <span class="trust-divider"></span>
+                        <span>Original CSS/SVG Algorithmic Covers</span>
+                        <span class="trust-divider"></span>
+                        <span>Zero Registration Required</span>
+                    </div>
+
+                </div>
+
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="hero-glass-orb"></div>
+
+                    <div class="hero-orbit orbit-one"></div>
+                    <div class="hero-orbit orbit-two"></div>
+
+                    <div class="hero-badge">
+                        ✦ Discover · Explore · Understand
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- DATASET OVERVIEW -->
+            <section class="section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-eyebrow">THE MOVIE UNIVERSE</span>
+                        <h2>Explore a universe of stories.</h2>
+                        <p>
+                            Live telemetry computed directly from the MovieLens training split
+                            (ratings &gt;= 4.0 define 38,864 positive user–movie links).
+                        </p>
+                    </div>
+
+                    <button class="btn" type="button" data-view="research">
+                        Research Overview →
+                    </button>
+
+                </div>
+
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-label">Dataset Users</div>
+                        <div class="stat-value" id="stat-users">—</div>
+                        <div class="stat-description">
+                            MovieLens profiles in train.csv
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-label">Movies</div>
+                        <div class="stat-value" id="stat-movies">—</div>
+                        <div class="stat-description">
+                            Full MovieLens title catalogue
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-label">Training Ratings</div>
+                        <div class="stat-value" id="stat-ratings">—</div>
+                        <div class="stat-description">
+                            Recorded interactions (test split held out)
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-label">Matrix Sparsity</div>
+                        <div class="stat-value" id="stat-sparsity">—</div>
+                        <div class="stat-description">
+                            Unobserved user–movie pairs
+                        </div>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- FEATURED MOVIES -->
+            <section class="section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-eyebrow">CURATED DISCOVERY</span>
+                        <h2>Movies worth exploring.</h2>
+                        <p>
+                            Highlighted titles styled with original genre-driven CSS &amp; SVG geometric covers.
+                        </p>
+                    </div>
+
+                    <a href="#explore" data-view="explore">
+                        View all movies →
+                    </a>
+
+                </div>
+
+                <div id="featured-grid" class="movie-grid">
+
+                    <div class="empty-state">
+                        <p>Loading featured movies…</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- HOME CTA -->
+            <section class="section">
+
+                <div class="research-card home-cta">
+
+                    <span class="section-eyebrow">YOUR NEXT DISCOVERY</span>
+
+                    <h2>Find something you didn't know you would love.</h2>
+
+                    <p>
+                        Inspect any MovieLens user profile to generate user-based collaborative
+                        filtering recommendations, or browse the complete catalogue by genre and rating.
+                    </p>
+
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" type="button" data-view="for-you">
+                            Get Recommendations →
+                        </button>
+
+                        <button class="btn" type="button" data-view="explore">
+                            Browse Catalogue
+                        </button>
+
+                        <button class="btn" type="button" data-view="about">
+                            Project Transparency
+                        </button>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+
+        <!-- =========================================
+             EXPLORE
+        ========================================== -->
+        <section id="explore" class="view">
+
+            <section class="section">
+
+                <div class="page-heading">
+
+                    <span class="section-eyebrow">DISCOVER &amp; EXPLORE · MOVIELENS CATALOGUE</span>
+
+                    <h1>
+                        Find your next
+                        <span class="gradient-text">favourite.</span>
+                    </h1>
+
+                    <p>
+                        Search, filter and sort 9,742 MovieLens films. Each card features an original
+                        genre-driven CSS &amp; SVG algorithmic cover (not an external movie poster).
+                    </p>
+
+                </div>
+
+
+                <!-- QUICK GENRE BAR -->
+                <div id="quick-genre-chips" class="quick-genre-bar" role="group" aria-label="Quick genre filter">
+                    <button type="button" class="genre-pill active" data-genre="">All</button>
+                    <button type="button" class="genre-pill" data-genre="Action">Action</button>
+                    <button type="button" class="genre-pill" data-genre="Sci-Fi">Sci-Fi</button>
+                    <button type="button" class="genre-pill" data-genre="Drama">Drama</button>
+                    <button type="button" class="genre-pill" data-genre="Comedy">Comedy</button>
+                    <button type="button" class="genre-pill" data-genre="Animation">Animation</button>
+                    <button type="button" class="genre-pill" data-genre="Thriller">Thriller</button>
+                    <button type="button" class="genre-pill" data-genre="Crime">Crime</button>
+                    <button type="button" class="genre-pill" data-genre="Romance">Romance</button>
+                    <button type="button" class="genre-pill" data-genre="Fantasy">Fantasy</button>
+                </div>
+
+
+                <!-- SEARCH AND FILTERS -->
+                <div class="filter-panel">
+
+                    <div class="input-group">
+                        <label for="movie-search">Search movie</label>
+
+                        <input id="movie-search" type="search" placeholder="Search titles or release years…"
+                            autocomplete="off">
+                    </div>
+
+
+                    <div class="input-group">
+                        <label for="genre-filter">Genre</label>
+
+                        <select id="genre-filter">
+                            <option value="">All genres</option>
+                            <option value="Action">Action</option>
+                            <option value="Adventure">Adventure</option>
+                            <option value="Animation">Animation</option>
+                            <option value="Children">Children</option>
+                            <option value="Comedy">Comedy</option>
+                            <option value="Crime">Crime</option>
+                            <option value="Documentary">Documentary</option>
+                            <option value="Drama">Drama</option>
+                            <option value="Fantasy">Fantasy</option>
+                            <option value="Film-Noir">Film-Noir</option>
+                            <option value="Horror">Horror</option>
+                            <option value="IMAX">IMAX</option>
+                            <option value="Musical">Musical</option>
+                            <option value="Mystery">Mystery</option>
+                            <option value="Romance">Romance</option>
+                            <option value="Sci-Fi">Sci-Fi</option>
+                            <option value="Thriller">Thriller</option>
+                            <option value="War">War</option>
+                            <option value="Western">Western</option>
+                        </select>
+                    </div>
+
+
+                    <div class="input-group">
+                        <label for="rating-filter">Minimum rating</label>
+
+                        <select id="rating-filter">
+                            <option value="0">Any rating</option>
+                            <option value="3">3.0+</option>
+                            <option value="3.5">3.5+</option>
+                            <option value="4">4.0+</option>
+                            <option value="4.5">4.5+</option>
+                        </select>
+                    </div>
+
+
+                    <div class="input-group">
+                        <label for="sort-filter">Sort by</label>
+
+                        <select id="sort-filter">
+                            <option value="popular">Most rated</option>
+                            <option value="rating">Highest rating</option>
+                            <option value="recent">Newest release</option>
+                            <option value="title">Title A–Z</option>
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <div class="results-toolbar">
+                    <span id="results-count" class="results-count">
+                        Loading movies…
+                    </span>
+
+                    <div class="results-toolbar-actions">
+                        <span id="active-filter-summary" class="active-filter-summary hidden"></span>
+                        <button id="reset-filters" class="btn btn-sm hidden" type="button">
+                            Reset filters
+                        </button>
+                    </div>
+                </div>
+
+
+                <div id="movie-grid" class="movie-grid"></div>
+
+
+                <div id="explore-empty" class="empty-state hidden">
+                    <h3>No movies found</h3>
+                    <p>Try another title, genre or rating filter.</p>
+                </div>
+
+
+                <div class="load-more-container">
+                    <button id="load-more" class="btn" type="button">
+                        Load more movies
+                    </button>
+                </div>
+
+            </section>
+
+        </section>
+
+
+
+        <!-- =========================================
+             FOR YOU
+        ========================================== -->
+        <section id="for-you" class="view">
+
+            <section class="section">
+
+                <div class="page-heading">
+
+                    <span class="section-eyebrow">PERSONALISED DISCOVERY</span>
+
+                    <h1>
+                        Recommendations
+                        <span class="gradient-text">with a reason.</span>
+                    </h1>
+
+                    <p>
+                        Explore recommendations generated from an existing MovieLens user profile
+                        using user-based collaborative filtering over positive training interactions.
+                    </p>
+
+                </div>
+
+
+                <div class="recommendation-layout">
+
+
+                    <!-- LEFT CONTROL PANEL -->
+                    <aside class="recommendation-controls">
+
+                        <span class="section-eyebrow">DISCOVERY SETTINGS</span>
+
+                        <h3>Configure your discovery.</h3>
+
+                        <p>
+                            Select a MovieLens user profile from the training set (User 1–610)
+                            to inspect liked history and generate recommendations.
+                        </p>
+
+
+                        <form id="recommend-form">
+
+                            <div class="input-group">
+
+                                <label for="user-preset-select">
+                                    Select MovieLens profile
+                                </label>
+
+                                <select id="user-preset-select">
+                                    <option value="">Loading active users…</option>
+                                </select>
+
+                            </div>
+
+
+                            <div class="input-group">
+
+                                <label for="user-id">
+                                    Or enter MovieLens user ID
+                                </label>
+
+                                <input id="user-id" name="user_id" type="number" min="1" step="1" value="1" required>
+
+                            </div>
+
+
+                            <div class="user-quick-wrap">
+                                <span class="quick-label">Sample profiles:</span>
+                                <div class="user-quick-chips" role="group" aria-label="Sample MovieLens user profiles">
+                                    <button type="button" class="user-quick-chip active" data-user-id="1">User 1</button>
+                                    <button type="button" class="user-quick-chip" data-user-id="15">User 15</button>
+                                    <button type="button" class="user-quick-chip" data-user-id="42">User 42</button>
+                                    <button type="button" class="user-quick-chip" data-user-id="105">User 105</button>
+                                    <button type="button" class="user-quick-chip" data-user-id="288">User 288</button>
+                                </div>
+                            </div>
+
+
+                            <div class="input-group">
+
+                                <label for="recommend-method">
+                                    Recommendation method
+                                </label>
+
+                                <select id="recommend-method" name="method">
+
+                                    <option value="user-based">
+                                        User-based collaborative filtering
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <button id="recommend-btn" class="btn btn-primary" type="submit">
+
+                                ✧ Generate Recommendations
+
+                            </button>
+
+                        </form>
+
+
+                        <div class="recommendation-note">
+
+                            <strong>How it works</strong>
+
+                            <p>
+                                The backend computes cosine similarity between users based on movies
+                                rated 4.0 or above in <code>train.csv</code>, aggregates top-40 neighbours,
+                                and ranks unseen movies (with popularity fallback when needed).
+                            </p>
+
+                        </div>
+
+
+                        <div class="method-note">
+
+                            <strong>Research transparency</strong>
+
+                            <p>
+                                Scores shown here are normalized collaborative-filtering scores (0–1),
+                                not predicted ratings or BiNE / CAR / LCP thesis embeddings.
+                            </p>
+
+                        </div>
+
+                    </aside>
+
+
+
+                    <!-- RIGHT RESULTS AREA -->
+                    <div class="recommendations-results">
+
+                        <div id="user-history-panel" class="user-history-panel">
+                            <div class="user-history-header">
+                                <div>
+                                    <span class="section-eyebrow">TRAINING PROFILE CONTEXT</span>
+                                    <h3 id="user-history-title">User 1 rating profile</h3>
+                                </div>
+                                <span id="user-history-summary" class="detail-chip">
+                                    Loading user history…
+                                </span>
+                            </div>
+
+                            <div id="user-history-list" class="user-history-chips">
+                                <span class="results-count">Loading top historical ratings…</span>
+                            </div>
+                        </div>
+
+                        <div class="section-heading">
+
+                            <div>
+                                <span class="section-eyebrow">YOUR RESULTS</span>
+                                <h2>Selected for discovery.</h2>
+                                <p id="recommend-note">
+                                    Generate recommendations to see your results.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div id="recommendations">
+
+                            <div class="empty-state">
+                                <h3>Your recommendations start here.</h3>
+                                <p>
+                                    Select a MovieLens user and generate
+                                    recommendations.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+
+        <!-- =========================================
+             MOVIE DETAILS
+        ========================================== -->
+        <section id="details" class="view">
+
+            <section class="section">
+
+                <div class="detail-actions-row">
+                    <button id="back-to-movies" class="btn" type="button" data-view="explore">
+
+                        ← Back to Explore
+
+                    </button>
+
+                    <button id="detail-explore-genre" class="btn hidden" type="button">
+
+                        Explore genre →
+
+                    </button>
+                </div>
+
+
+                <div class="detail-layout">
+
+                    <div class="detail-poster">
+                        <div class="poster-art">
+                            <span>✧</span>
+                        </div>
+                    </div>
+
+
+                    <article class="detail-panel">
+
+                        <span class="section-eyebrow">MOVIE PROFILE</span>
+
+                        <h1 id="detail-title">
+                            Select a movie
+                        </h1>
+
+
+                        <div class="detail-meta">
+
+                            <span class="detail-chip" id="detail-year">
+                                Year —
+                            </span>
+
+                            <span class="detail-chip" id="detail-genres">
+                                Genres
+                            </span>
+
+                            <span class="detail-chip" id="detail-rating">
+                                Rating —
+                            </span>
+
+                            <span class="detail-chip" id="detail-count">
+                                Ratings —
+                            </span>
+
+                            <span class="detail-chip" id="detail-id">
+                                Movie ID —
+                            </span>
+
+                        </div>
+
+
+                        <p class="detail-description">
+                            Explore dataset statistics and content-based similar films for this title.
+                            The cover visual on the left is an original CSS &amp; SVG algorithmic composition
+                            generated from the movie's genre and identifier—no copyrighted posters or external
+                            image APIs are used.
+                        </p>
+
+
+                        <div id="detail-extra"></div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- SIMILAR MOVIES -->
+            <section class="section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-eyebrow">CONTINUE EXPLORING</span>
+                        <h2>Movies connected to this one.</h2>
+                        <p>
+                            Ranked by genre similarity and supporting training-set rating evidence
+                            from <code>/api/similar/&lt;movie_id&gt;</code>.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div id="similar-movies" class="movie-grid">
+
+                    <div class="empty-state">
+                        <p>Select a movie to discover similar films.</p>
+                    </div>
+
+                </div>
+
+
+                <p id="similar-note" class="method-note">
+                    Similar-movie recommendations will appear when movie
+                    details load.
+                </p>
+
+            </section>
+
+        </section>
+
+
+
+        <!-- =========================================
+             RESEARCH STUDIO
+        ========================================== -->
+        <section id="research" class="view">
+
+            <section class="section">
+
+                <div class="page-heading">
+
+                    <span class="section-eyebrow">RESEARCH STUDIO</span>
+
+                    <h1>
+                        Understand the
+                        <span class="gradient-text">connections.</span>
+                    </h1>
+
+                    <p>
+                        Explore the MovieLens training graph and understand the recommendation baseline
+                        powering the public CineGraph web interface.
+                    </p>
+
+                </div>
+
+
+                <!-- RECOMMENDATION PROCESS -->
+                <div class="research-grid">
+
+                    <article class="research-card">
+
+                        <span class="section-eyebrow">01 · INTERACTION GRAPH</span>
+
+                        <h3>Positive user–movie links</h3>
+
+                        <p>
+                            Training ratings in <code>train.csv</code> are filtered at
+                            <code>rating &gt;= 4.0</code> to extract 38,864 positive links between
+                            610 users and catalogue films.
+                        </p>
+
+                    </article>
+
+
+                    <article class="research-card">
+
+                        <span class="section-eyebrow">02 · LIVE BASELINE</span>
+
+                        <h3>User-based collaborative filtering</h3>
+
+                        <p>
+                            <code>/api/recommend/&lt;user_id&gt;</code> computes cosine similarity over
+                            liked movies, aggregates top-40 neighbours, and falls back to training-set
+                            popularity when needed.
+                        </p>
+
+                    </article>
+
+
+                    <article class="research-card">
+
+                        <span class="section-eyebrow">03 · ITEM SIMILARITY</span>
+
+                        <h3>Genre-overlap discovery</h3>
+
+                        <p>
+                            <code>/api/similar/&lt;movie_id&gt;</code> identifies related movies via
+                            Jaccard genre overlap (0.85 weight) combined with training rating support
+                            (0.15 weight).
+                        </p>
+
+                    </article>
+
+
+                    <article class="research-card">
+
+                        <span class="section-eyebrow">04 · SCOPE INTEGRITY</span>
+
+                        <h3>Honest research boundaries</h3>
+
+                        <p>
+                            This live web server runs the transparent User-based CF baseline and does
+                            not mislabel CF outputs as offline BiNE or CAR / LCP thesis models.
+                        </p>
+
+                    </article>
+
+                </div>
+
+
+
+                <!-- NETWORK VISUALISATION -->
+                <div class="network-panel">
+
+                    <div class="network-toolbar">
+
+                        <div>
+                            <span class="section-eyebrow">
+                                INTERACTION VISUALISATION
+                            </span>
+
+                            <h3>User–movie interaction network</h3>
+
+                            <p>
+                                Sampled bipartite subgraph from <code>data/train.csv</code>.
+                                Click or press Enter on any movie node to inspect its details.
+                            </p>
+                        </div>
+
+
+                        <button id="refresh-network" class="btn" type="button">
+
+                            ↻ Refresh graph
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="network-meta-row">
+                        <div class="network-legend">
+                            <span class="legend-item">
+                                <span class="legend-dot legend-user"></span> Users
+                            </span>
+                            <span class="legend-item">
+                                <span class="legend-dot legend-movie"></span> Movies (clickable)
+                            </span>
+                            <span class="legend-item">
+                                <span class="legend-dot legend-edge"></span> Training ratings
+                            </span>
+                        </div>
+                        <span id="network-stats-bar" class="detail-chip">
+                            Loading network stats…
+                        </span>
+                    </div>
+
+
+                    <div id="network-graph">
+
+                        <div class="empty-state">
+                            <p>Loading interaction network…</p>
+                        </div>
+
+                    </div>
+
+
+                    <p id="network-note" class="network-note"></p>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+
+        <!-- =========================================
+             ABOUT
+        ========================================== -->
+        <section id="about" class="view">
+
+            <section class="section">
+
+                <div class="page-heading">
+
+                    <span class="section-eyebrow">ABOUT CINEGRAPH</span>
+
+                    <h1>
+                        Connecting movies
+                        <span class="gradient-text">through data.</span>
+                    </h1>
+
+                    <p>
+                        CineGraph is an academic movie recommendation research interface built on
+                        MovieLens user–movie interaction data and transparent web APIs.
+                    </p>
+
+                </div>
+
+
+                <div class="about-grid">
+
+                    <article class="about-card">
+
+                        <div class="about-icon">⌕</div>
+
+                        <h3>MovieLens catalogue &amp; split</h3>
+
+                        <p>
+                            Serves 9,742 MovieLens titles with 80,668 training ratings across 610 users,
+                            while keeping <code>test.csv</code> untouched and held out from live serving.
+                        </p>
+
+                    </article>
+
+
+                    <article class="about-card">
+
+                        <div class="about-icon">✧</div>
+
+                        <h3>Original CSS / SVG cover art</h3>
+
+                        <p>
+                            Every movie card renders original algorithmic CSS gradients and inline SVG
+                            geometry keyed by genre and ID—zero copyrighted posters or TMDB/IMDb scraping.
+                        </p>
+
+                    </article>
+
+
+                    <article class="about-card">
+
+                        <div class="about-icon">◎</div>
+
+                        <h3>Future personalisation</h3>
+
+                        <span class="future-label">
+                            Phase 2 roadmap
+                        </span>
+
+                        <p>
+                            Interactive visitor cold-start onboarding may be added in Phase 2. Phase 1
+                            operates with existing MovieLens profiles only and requires no login.
+                        </p>
+
+                    </article>
+
+                </div>
+
+
+                <div class="research-card about-information">
+
+                    <span class="section-eyebrow">PROJECT TRANSPARENCY</span>
+
+                    <h2>Built for reproducibility &amp; clarity.</h2>
+
+                    <p>
+                        This public demonstration uses existing MovieLens user interactions from
+                        <code>data/train.csv</code> without user registration, accounts, or hidden data collection.
+                    </p>
+
+                    <p>
+                        Recommendation scores represent normalized user-based collaborative-filtering support,
+                        and similar-movie rankings represent genre-overlap plus rating evidence—neither is
+                        represented as offline BiNE or CAR/LCP thesis embeddings.
+                    </p>
+
+                    <div class="hero-actions about-cta-actions">
+                        <button class="btn btn-primary" type="button" data-view="for-you">
+                            Try User Recommendations →
+                        </button>
+                        <button class="btn" type="button" data-view="explore">
+                            Explore Catalogue
+                        </button>
+                        <button class="btn" type="button" data-view="research">
+                            View Network Graph
+                        </button>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+    <footer class="site-footer">
+
+        <div class="footer-inner">
+
+            <div class="footer-brand">
+                <span class="brand-icon">✧</span>
+                <strong>CineGraph<span class="brand-dot">.</span></strong>
+            </div>
+
+            <span>
+                © CineGraph · Movie Recommendation Research Demo
+            </span>
+
+            <span>
+                Discover · Explore · Understand
+            </span>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- NOTIFICATION -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite">
+    </div>
+
+
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+
+</body>
+
+</html>
